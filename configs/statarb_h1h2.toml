@@ -5,8 +5,8 @@
 
 [trial]
 title = "Statarb H1/H2 harness (bellwether lag, earnings peer read-through)"
-status = "in_progress"
-verdict = "harness code-reviewed; no DEV run yet; no results"
+status = "failed"
+verdict = "FAILED on DEV (sealed runner): H1 net Sharpe -1.800, H2 -3.036, bar 0.85; holdout unread"
 entry = "quant_research.strategies.statarb_h1h2.run"
 findings = "research/statarb_h1h2/FINDINGS.md"
 

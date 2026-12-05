@@ -1,0 +1,12 @@
+# Trial config. Signals-only screen; no returns were computed.
+
+[trial]
+title = "Next-candidate screen (sector ETFs): cost, G6/G7 counts and DSR bar"
+status = "research"
+verdict = "no candidate passes all three screens; the DSR bar at cumulative N of about 250 binds"
+entry = ""
+findings = "research/etf_next_pick_screen/FINDINGS.md"
+
+[data]
+root_env = "QR_DATA_DIR"
+requires = ["daily adjusted bars for SPY, 10 sector SPDRs and BIL"]
