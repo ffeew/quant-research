@@ -1,0 +1,13 @@
+# Trial config. Study parameters are fixed constants in the code (see the module docstrings).
+# Prospective study: inputs are forward data pulls, never committed.
+
+[trial]
+title = "News-sentiment dispersion and next-week sector volatility (forward-only)"
+status = "in_progress"
+verdict = "none until the single scoring on 2027-12-03; no statistic joining signal and target has been computed"
+entry = "quant_research.strategies.news_dispersion_sector_vol.score"
+findings = "research/news_dispersion_sector_vol/FINDINGS.md"
+
+[data]
+root_env = "QR_DATA_DIR"
+requires = ["frozen S&P 500 + GICS universe (sp500-gics-freeze)", "forward news pulls", "forward sector-ETF daily bars"]

@@ -1,8 +1,10 @@
 # Statarb H1/H2 harness (bellwether lag, earnings peer read-through)
 
-**Status:** in_progress  
-**Verdict:** none. There is no Stage A verdict, and there will be none until the deflated Sharpe
-ratio (DSR) and purged cross-validation land in a later PR. No DEV run yet; no results.
+**Status:** failed  
+**Verdict:** FAILED on DEV, final for both hypotheses (H1 net Sharpe -1.800, H2 net Sharpe -3.036,
+against a bar of 0.85). Each hypothesis was run once on DEV with the sealed runner; there were no
+reruns or variants and the holdout was not read. This harness is a port of that runner and has not
+itself produced a result.
 
 ## Hypotheses
 - **H1 (bellwether lag).** Within a GICS sub-industry with at least 4 eligible members, an unusual
@@ -67,7 +69,7 @@ ratio (DSR) and purged cross-validation land in a later PR. No DEV run yet; no r
     always be cut toward 0; those cuts pay the stress cost. Each run reports how many forced cuts
     and post-last-print settlements happened and the notional traded
     (`n_forced_cuts_zero_adv`, `forced_cut_notional_usd`, `n_post_last_print_settlements`,
-    `post_last_print_settlement_notional_usd`). No DEV run yet, so no counts to report.
+    `post_last_print_settlement_notional_usd`). This harness has produced no counts.
   - **Cost floor source.** The floor table is `backtest/engine.py:39-40`. One known difference:
     a thin ETF (L4 bucket) gets the 20 bp floor here but 2 bp in the engine, which floors every
     ETF at 2 bp.
@@ -109,8 +111,7 @@ ratio (DSR) and purged cross-validation land in a later PR. No DEV run yet; no r
   once, at max(base, source-rate bound): the overlay adds only the excess above base on tau+1,
   then the full bound from tau+2. The weight index
   must equal the price index (same sessions, same order), not just be a subset.
-- Not done yet: DSR and purged CV. Until they land there is no Stage A verdict, whatever a DEV
-  Sharpe shows.
+- Not in the harness: DSR and purged CV. The verdicts below come from the sealed runner's own gates.
 
 ## Data window
 | Split | Dates | Notes |
@@ -127,7 +128,32 @@ example). The harness fails closed: any PENDING or mismatched pin, a total-retur
 after the embargo end, or rows past the read-time end stops the run before any return is computed.
 
 ## Results
-- None. No DEV run has been made; no returns computed.
+DEV 2017-01-03 to 2021-12-31, net of costs, required borrow path (>= 10%/yr on historically unknown shorts).
+| | H1 bellwether lag | H2 peer read-through |
+|---|---|---|
+| net Sharpe (bar > 0.85) | -1.800 | -3.036 |
+| net Sharpe, c4cap sensitivity | -1.813 | -3.045 |
+| net Sharpe, adverse (H1) / delisting-stress (H2) sensitivity | -1.812 | -3.070 |
+| gross Sharpe | -0.10 | -0.42 |
+| max drawdown (net) | -36.5% | -17.3% |
+| net alpha vs SPY | -9.1%/yr (t -4.51) | -3.82%/yr (t -7.67) |
+| positions | n/a | 2148 |
+
+- Both hypotheses fail on every primary and sensitivity key. The H2 trial count N is 218. For H1, five short positions in
+  names with unfilled or unusable deal terms were charged the 10% fallback borrow rate.
+- H2 delisting stress for the c4cap variant: net Sharpe -3.078. Twin share classes
+  (GOOG/GOOGL, FOX/FOXA) were disclosed as a minor ambiguity.
+
+### Cost decomposition (post-hoc, read-only on the sealed outputs)
+| key | net SR | gross SR | net alpha/yr (OLS t) | gross alpha/yr (OLS t) | cost drag, ann. return |
+|---|---|---|---|---|---|
+| H2 primary | -3.036 | -0.420 | -3.82% (-7.67) | -0.60% (-1.22) | 2.68% (DEV 3.21%) |
+| H1 | -1.800 | -0.102 | -9.12% (-4.51) | -0.71% (-0.35) | 7.02% (DEV 8.42%) |
+
+- Costs account for 86% (H2) and 94% (H1) of the annualized net loss. H2's net t of -7.7 is mostly
+  cost drag: its gross t is -1.22 (OLS), not reliably negative.
+- A post-hoc flip of the sign (DEV-snooped, shown for information only) still fails: H2 net Sharpe
+  -2.22 and H1 -1.60, so reversing the signal does not clear costs either.
 
 ## Code
 - Entry point: `qr run statarb_h1h2` (`python -m quant_research.strategies.statarb_h1h2.run --syntax-check`)
