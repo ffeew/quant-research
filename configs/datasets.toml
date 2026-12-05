@@ -175,3 +175,11 @@ holdout_start = "2016-06-01"
 # The check fails closed when no pin is configured.
 sha256 = ""
 sha256_env = "QR_UCAL_SHA256"
+
+[datasets.sp500-gics-freeze]
+module = "quant_research.data.pipelines.sp500_gics_freeze"
+description = "One-time S&P 500 + GICS sector freeze from a Wikipedia revision (news-dispersion study universe)"
+
+[datasets.av-etf-longhist]
+module = "quant_research.data.alphavantage.etf_longhist.fetch_split"
+description = "Alpha Vantage daily adjusted bars for SPY, sector SPDRs and BIL, split by bytes at the holdout cut (2022-03-30)"
