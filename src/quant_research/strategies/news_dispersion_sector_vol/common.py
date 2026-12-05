@@ -620,13 +620,16 @@ SYNTHETIC_MARKER = "SYNTHETIC_FIXTURE_MARKER"
 
 def check_run_allowed(today_et: date, synthetic: bool, paths: list[Path]) -> None:
     if synthetic:
+        # Resolve both sides. On macOS tempfile.gettempdir() is /var/folders while
+        # realpath follows /var -> /private/var, so an unresolved root rejects its own files.
+        root = Path(os.path.realpath(SYNTHETIC_ROOT))
         for p in paths:
             rp = Path(os.path.realpath(p))
             try:
-                rel = rp.relative_to(SYNTHETIC_ROOT)
+                rel = rp.relative_to(root)
             except ValueError:
                 raise StudyStop("STOP_SYNTHETIC_PATH", f"{p} is not under {SYNTHETIC_ROOT}")
-            top = SYNTHETIC_ROOT / rel.parts[0] if rel.parts else SYNTHETIC_ROOT
+            top = root / rel.parts[0] if rel.parts else root
             if not (top / SYNTHETIC_MARKER).is_file():
                 raise StudyStop("STOP_SYNTHETIC_PATH", f"no {SYNTHETIC_MARKER} marker for {p}")
         return
