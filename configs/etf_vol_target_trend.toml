@@ -1,0 +1,12 @@
+# Trial config. Parameters are frozen constants in the code; the trial closed before any return was computed.
+
+[trial]
+title = "H5b: SPY volatility target x 10-month trend (long-only)"
+status = "failed"
+verdict = "CLOSED before DEV: primary has 71 trade fills (< 100, G7); signals only, no returns"
+entry = "quant_research.strategies.etf_vol_target_trend.signals"
+findings = "research/etf_vol_target_trend/FINDINGS.md"
+
+[data]
+root_env = "QR_DATA_DIR"
+requires = ["daily adjusted bars for SPY, 10 sector SPDRs and BIL (data/alphavantage/etf_longhist)"]
