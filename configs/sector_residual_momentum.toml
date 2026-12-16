@@ -1,0 +1,12 @@
+# Trial config. Result-only record: the sealed runner is not republished.
+
+[trial]
+title = "H4: monthly sector-SPDR residual momentum vs SPY"
+status = "failed"
+verdict = "FAILED on DEV: net Sharpe -0.010, DSR 0.0022; holdout unread"
+entry = ""
+findings = "research/sector_residual_momentum/FINDINGS.md"
+
+[data]
+root_env = "QR_DATA_DIR"
+requires = ["daily total return for SPY and the sector SPDRs (DEV cut)"]

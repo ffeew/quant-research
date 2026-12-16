@@ -23,3 +23,8 @@ One row per trial. Details, data windows and source documents are in each trial'
 | [treasury_bullet_barbell](research/treasury_bullet_barbell/FINDINGS.md) | pre_registered | Pre-registration only; no returns |
 | [sentiment_sector_switch](research/sentiment_sector_switch/FINDINGS.md) | pre_registered | Pre-registration only; no returns |
 | [vrp_iron_condor](research/vrp_iron_condor/FINDINGS.md) | pre_registered | Pre-registration only; no returns |
+| [statarb_h1h2](research/statarb_h1h2/FINDINGS.md) | failed | H1 net Sharpe -1.800 and H2 -3.036 on DEV (bar 0.85); costs are 86-94% of the net loss; holdout unread |
+| [sector_residual_momentum](research/sector_residual_momentum/FINDINGS.md) | failed | H4 FAILED on DEV: net Sharpe -0.010, DSR 0.0022; holdout unread |
+| [etf_vol_target_trend](research/etf_vol_target_trend/FINDINGS.md) | failed | H5b CLOSED before DEV: 71 trade fills < 100 (G7); no returns computed |
+| [etf_next_pick_screen](research/etf_next_pick_screen/FINDINGS.md) | research | No candidate passes all screens; DSR bar 0.985 annualized at cumulative N 250 |
+| [news_dispersion_sector_vol](research/news_dispersion_sector_vol/FINDINGS.md) | in_progress | Forward-only study; scored once on 2027-12-03; no statistic computed |
